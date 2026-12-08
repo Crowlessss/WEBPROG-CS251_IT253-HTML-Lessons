@@ -1,112 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>My Personal Introduction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dave's IntroStation</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/mystyle.css">
+</head>
+
 <body>
-    <header>
-        <h2>Dave's Intro</h2>
-    
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#hobby">Hobby</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#links">Links</a>
-        </nav>
-    </header>
-    <h1>Introduction</h1>
-    <div id="home">
-    <p>
-        Good day. Welcome to Dave Diaz's personal introduction.
-    </p>
 
-    <p>
-        I am a <b>BSIT student</b> from <b>APC</b> who enjoys learning new things.
-        I am <i>creative</i> and always willing to improve myself.
-        My goal is to <u>graduate</u> in the near future.
-    </p>
-    <p>
-        I am a friendly and hardworking person.
-        I enjoy life to the fullest even if I'm not full.
-        I believe in the saying "Life is short, Make it shorter."
-        Implying that life is too short that dumb choices can't make it shorter.
-        <b>Always live life as there's no tomorrow.</b>
-    </p>
+    <div class="user-strip" id="userStrip">
+        <div class="user-info">
+            <img src="pictures/logo.png" alt="My logo" class="user-logo">
+            <span>Dave</span>
+        </div>
+
+        <div class="status-info">
+            <i class="bi bi-people"></i>
+            <i class="bi bi-bell"></i>
+            <i class="bi bi-gear"></i>
+            <span id="clock">--:--</span>
+        </div>
     </div>
 
-    <h2>Personal Information</h2>
-    <p>Here are some basic details about me:</p>
+    <nav class="function-menu" id="functionMenu" aria-label="System menu">
+        <button class="function-icon" data-target="home" title="Home">
+            <i class="bi bi-house-door"></i>
+            <span>Home</span>
+        </button>
 
-    <table>
-        <tr>
-            <th>Information</th>
-            <th>Details</th>
-        </tr>
-        <tr>
-            <td>Name</td>
-            <td>Dave Matthew Diaz</td>
-        </tr>
-        <tr>
-            <td>Age</td>
-            <td>20</td>
-        </tr>
-        <tr>
-            <td>Address</td>
-            <td>San Pedro Laguna</td>
-        </tr>
-        <tr>
-            <td>Course</td>
-            <td>BSIT 253</td>
-        </tr>
-    </table>
+        <button class="function-icon" data-target="about" title="Profile">
+            <i class="bi bi-person"></i>
+            <span>Profile</span>
+        </button>
 
-    <div id="hobby">
-        <h3>My Hobbies</h3>
-        <ul>
-            <li>Billiards</li>
-            <li>Table Tennis</li>
-            <li>Galas</li>
-            <li>BB Time</li>
-        </ul>
+        <button class="function-icon" data-target="hobbies" title="Games">
+            <i class="bi bi-controller"></i>
+            <span>Games</span>
+        </button>
 
-        <h3>My Goals in Life</h3>
-        <ol>
-            <li>Graduate</li>
-            <li>Be Successful</li>
-            <li>Get a ZX6R</li>
-            <li>Get Old With My Loved Ones</li>
-        </ol>
-        
-        <h3>My Favorite Things in Life</h3>
-        <p>Favorite Bike: ZX6R</p>
-        <p>Favorite Movie: Now you see me, now you dont.</p>
-        <p>Favorite Song: Television by Rex Orange County</p>
-        <p>Favorite Person: Eunice</p>
-    </div>
+        <button class="function-icon" data-target="gallery" title="Capture Gallery">
+            <i class="bi bi-images"></i>
+            <span>Capture Gallery</span>
+        </button>
 
-    <div id="gallery">
-        <h3>Gallery About Me</h3>
-        <img src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image.jfif" alt="Pic 1" width="200">
+        <button class="function-icon" data-target="goals" title="Trophies">
+            <i class="bi bi-trophy"></i>
+            <span>Trophies</span>
+        </button>
 
-        <img src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(1).jfif" alt="Pic 2" width="200">
+        <button class="function-icon" data-target="favorites" title="Favorites">
+            <i class="bi bi-heart"></i>
+            <span>Favorites</span>
+        </button>
 
-        <img src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(2).jfif" alt="Pic 3" width="200">
+        <button class="function-icon" data-target="socials" title="Friends">
+            <i class="bi bi-people"></i>
+            <span>Friends</span>
+        </button>
+    </nav>
 
-        <img src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(3).jfif" alt="Pic 4" width="200">
-    </div>
+    <main>
 
-    <div id="links">
-        <h3>Social Links</h3>
-        <p>You can visit my social media accounts below:</p>
+        <section id="homeScreen" class="screen home-screen active-screen">
+            <div class="dashboard">
 
-        <a href="https://github.com/Crowlessss">Github Profile</a>
-        <br>
-        <a href="https://www.facebook.com/dave.vicente.5">My Facebook</a>
-    </div>
+                <div class="app-row" id="appRow">
 
-    <hr>
+                    <button class="app-tile selected" data-app="about">
+                        <span class="tile-art art-about">
+                            <i class="bi bi-person-vcard"></i>
+                        </span>
+                        <span class="tile-label">About Me</span>
+                    </button>
 
-    <h2>Now you know me, now you don't!</h2>
+                    <button class="app-tile" data-app="hobbies">
+                        <span class="tile-art art-hobbies">
+                            <i class="bi bi-controller"></i>
+                        </span>
+                        <span class="tile-label">Hobbies</span>
+                    </button>
 
+                    <button class="app-tile" data-app="gallery">
+                        <span class="tile-art art-gallery">
+                            <i class="bi bi-images"></i>
+                        </span>
+                        <span class="tile-label">Gallery</span>
+                    </button>
+
+                    <button class="app-tile" data-app="goals">
+                        <span class="tile-art art-goals">
+                            <i class="bi bi-trophy"></i>
+                        </span>
+                        <span class="tile-label">Goals</span>
+                    </button>
+
+                    <button class="app-tile" data-app="favorites">
+                        <span class="tile-art art-favorites">
+                            <i class="bi bi-heart"></i>
+                        </span>
+                        <span class="tile-label">Favorites</span>
+                    </button>
+
+                    <button class="app-tile" data-app="socials">
+                        <span class="tile-art art-socials">
+                            <i class="bi bi-globe2"></i>
+                        </span>
+                        <span class="tile-label">Socials</span>
+                    </button>
+
+                </div>
+
+                <div class="app-description">
+                    <h1 id="previewTitle">About Me</h1>
+                    <p id="previewDescription">
+                        A quick introduction and a little information about me.
+                    </p>
+                </div>
+
+                <div class="keyboard-help">
+                    ← → Browse applications · Enter to open · ↑ System menu
+                </div>
+
+            </div>
+        </section>
+
+        <section id="aboutScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>About Me</h1>
+
+                <div class="content-panel">
+                    <h2>Welcome to my personal introduction.</h2>
+
+                    <p>
+                        I'm Dave, a BSIT student at Asia Pacific College who enjoys learning new things.
+                        I'm creative and always willing to improve myself.
+                    </p>
+
+                    <p>
+                        I'm a friendly and hardworking person. I believe in making the most of every day
+                        and continuing to grow through new experiences.
+                    </p>
+
+                    <h3>Personal Information</h3>
+
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th>Name</th>
+                                    <td>Dave Matthew Diaz</td>
+                                </tr>
+                                <tr>
+                                    <th>Course</th>
+                                    <td>BSIT 253</td>
+                                </tr>
+                                <tr>
+                                    <th>School</th>
+                                    <td>Asia Pacific College</td>
+                                </tr>
+                                <tr>
+                                    <th>Location</th>
+                                    <td>San Pedro, Laguna</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="hobbiesScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>Hobbies</h1>
+
+                <div class="row g-3">
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="content-panel h-100">
+                            <i class="bi bi-circle-fill"></i>
+                            <h2>Billiards</h2>
+                            <p>I enjoy playing billiards during my free time.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="content-panel h-100">
+                            <i class="bi bi-table"></i>
+                            <h2>Table Tennis</h2>
+                            <p>A sport I enjoy playing and practicing.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="content-panel h-100">
+                            <i class="bi bi-compass"></i>
+                            <h2>Going Out</h2>
+                            <p>I enjoy going out and spending time with people.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="content-panel h-100">
+                            <i class="bi bi-controller"></i>
+                            <h2>Gaming</h2>
+                            <p>I enjoy games and other fun activities.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section id="galleryScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>Gallery</h1>
+                <p>A few pictures and memories.</p>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-3">
+                        <img class="gallery-image" src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image.jfif" alt="Gallery photo">
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <img class="gallery-image" src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(1).jfif" alt="Gallery photo">
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <img class="gallery-image" src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(2).jfif" alt="Gallery photo">
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <img class="gallery-image" src="https://raw.githubusercontent.com/Crowlessss/WEBPROG-CS251_IT253-HTML-Lessons/30ac6a85df376defc2a91d750ac041d679aca557/introduction/pictures/Image%20(3).jfif" alt="Gallery photo">
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section id="goalsScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>Goals</h1>
+
+                <div class="content-panel">
+                    <ol>
+                        <li>Graduate from college.</li>
+                        <li>Become successful in my chosen career.</li>
+                        <li>Own a Kawasaki ZX-6R.</li>
+                        <li>Grow old with my loved ones.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="favoritesScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>Favorites</h1>
+
+                <div class="content-panel">
+                    <p><strong>Favorite Bike:</strong> Kawasaki ZX-6R</p>
+                    <p><strong>Favorite Movie:</strong> Now You See Me</p>
+                    <p><strong>Favorite Song:</strong> Television by Rex Orange County</p>
+                    <p><strong>Favorite Person:</strong> Eunice</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="socialsScreen" class="screen app-screen">
+            <div class="app-content container">
+
+                <button class="back-button">← Back to Home</button>
+                <h1>Socials</h1>
+
+                <div class="content-panel">
+                    <p>
+                        <a href="https://github.com/Crowlessss" target="_blank" rel="noopener">
+                            GitHub profile
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="https://www.facebook.com/dave.vicente.5" target="_blank" rel="noopener">
+                            Facebook
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/myScript.js"></script>
 </body>
 </html>
