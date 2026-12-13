@@ -5,7 +5,6 @@ const title = document.getElementById("previewTitle");
 const description = document.getElementById("previewDescription");
 
 // desc sa apps
-// ibahin mo to pinagawa pa sa ai desc eh
 const appText = {
     about: "A quick introduction and a little information about me.",
     hobbies: "Explore the things I enjoy doing.",
