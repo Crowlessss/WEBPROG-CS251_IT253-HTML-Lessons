@@ -146,6 +146,11 @@ document.addEventListener("mousemove", event => {
 
 // lahat ng controls ng keyboard
 document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && galleryLightbox && galleryLightbox.classList.contains("gallery-lightbox-open")) {
+        galleryLightbox.classList.remove("gallery-lightbox-open");
+        return;
+    }
+
     if (page !== "home") {
         if (event.key === "Escape" || event.key === "Backspace") {
             event.preventDefault();
@@ -206,3 +211,30 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 60000);
+
+
+// gallery
+const galleryLightbox = document.createElement("div");
+galleryLightbox.className = "gallery-lightbox";
+galleryLightbox.setAttribute("aria-label", "Full-screen gallery image");
+galleryLightbox.innerHTML = `
+    <button class="gallery-lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img class="gallery-lightbox-image" alt="Expanded gallery photo">
+`;
+document.body.appendChild(galleryLightbox);
+
+const galleryLightboxImage = galleryLightbox.querySelector(".gallery-lightbox-image");
+document.querySelectorAll(".gallery-image").forEach(image => {
+    image.style.cursor = "pointer";
+    image.addEventListener("click", () => {
+        galleryLightboxImage.src = image.src;
+        galleryLightboxImage.alt = image.alt || "Expanded gallery photo";
+        galleryLightbox.classList.add("gallery-lightbox-open");
+    });
+});
+
+galleryLightbox.addEventListener("click", event => {
+    if (event.target === galleryLightbox || event.target.classList.contains("gallery-lightbox-close")) {
+        galleryLightbox.classList.remove("gallery-lightbox-open");
+    }
+});
